@@ -1,0 +1,41 @@
+<!-- HTML -->
+<div class="select-group">
+  <label for="mySelect">Chọn hành động:</label>
+  <select id="mySelect" onchange="xuLyChonOption(this.value)">
+    <option value="">-- Chọn một tùy chọn --</option>
+    <option value="option1">Xem thông tin</option>
+    <option value="option2">Tải tài liệu</option>
+    <option value="option3">Xóa dữ liệu</option>
+  </select>
+</div>
+
+<p id="thongBao"></p>
+
+<!-- JavaScript -->
+<script>
+function xuLyChonOption(value) {
+  const thongBao = document.getElementById("thongBao");
+
+  // Kiểm tra từng value để chạy logic tương ứng
+  switch (value) {
+    case "option1":
+      thongBao.innerText = "Đang tải thông tin chi tiết...";
+      // Đặt code logic/hàm xử lý của option 1 ở đây
+      break;
+
+    case "option2":
+      thongBao.innerText = "Đang bắt đầu tải file...";
+      // Đặt code logic/hàm xử lý của option 2 ở đây
+      break;
+
+    case "option3":
+      thongBao.innerText = "Cảnh báo: Đã thực hiện thao tác xóa!";
+      // Đặt code logic/hàm xử lý của option 3 ở đây
+      break;
+
+    default:
+      thongBao.innerText = "";
+      break;
+  }
+}
+</script>
